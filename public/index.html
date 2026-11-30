@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CAU School AI</title>
+    <meta name="description" content="누구나 무료로 쓰는 AI 채팅" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>CAU School AI</h1>
+      <button id="new-chat" type="button">새 대화</button>
+    </header>
+
+    <main id="chat" aria-live="polite">
+      <div id="empty" class="empty">
+        <h2>무엇이든 물어보세요</h2>
+        <p>숙제, 개념 설명, 글쓰기, 코딩 질문까지 도와드려요.</p>
+        <div class="suggestions">
+          <button type="button">미적분의 기본 개념을 쉽게 설명해줘</button>
+          <button type="button">자기소개서 첫 문장 아이디어 5개</button>
+          <button type="button">파이썬으로 구구단 출력하는 코드</button>
+        </div>
+      </div>
+    </main>
+
+    <form id="composer">
+      <textarea id="input" rows="1" placeholder="메시지를 입력하세요 (Shift+Enter 줄바꿈)" required></textarea>
+      <button id="send" type="submit" aria-label="보내기">보내기</button>
+    </form>
+    <p class="notice">AI는 실수를 할 수 있습니다. 중요한 정보는 꼭 확인하세요.</p>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
