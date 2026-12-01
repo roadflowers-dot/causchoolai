@@ -1,5 +1,8 @@
-// Cloudflare Worker: OpenAI API 프록시 (무료 플랜, 카드 등록 불필요)
-// API 키는 Cloudflare 시크릿에만 저장합니다:  npx wrangler secret put OPENAI_API_KEY
+// Cloudflare Worker: Google Gemini API 프록시 (Worker·Gemini 모두 무료, 카드 등록 불필요)
+// 무료 키 발급: https://aistudio.google.com/apikey
+// 키는 Cloudflare 시크릿에만 저장합니다:  npx wrangler secret put GEMINI_API_KEY
+// Gemini의 OpenAI 호환 엔드포인트를 사용합니다.
+const API_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
 
 const SYSTEM_PROMPT =
   "당신은 학생들을 돕는 친절한 AI 도우미입니다. 한국어로 질문하면 한국어로, " +
@@ -74,14 +77,14 @@ export default {
     const messages = sanitize(body && body.messages);
     if (!messages) return json(400, { error: "잘못된 요청입니다." }, cors);
 
-    const upstream = await fetch("https://api.openai.com/v1/chat/completions", {
+    const upstream = await fetch(API_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${env.OPENAI_API_KEY}`,
+        Authorization: `Bearer ${env.GEMINI_API_KEY}`,
       },
       body: JSON.stringify({
-        model: env.OPENAI_MODEL || "gpt-4o-mini",
+        model: env.AI_MODEL || "gemini-flash-latest",
         stream: true,
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
       }),
@@ -89,11 +92,11 @@ export default {
 
     if (!upstream || !upstream.ok || !upstream.body) {
       const detail = upstream ? await upstream.text().catch(() => "") : "연결 실패";
-      console.error("OpenAI 오류", upstream && upstream.status, detail);
+      console.error("Gemini 오류", upstream && upstream.status, detail);
       return json(502, { error: "AI 응답 중 오류가 발생했습니다." }, cors);
     }
 
-    // OpenAI SSE 스트림에서 텍스트 조각만 뽑아 그대로 흘려보냅니다.
+    // SSE 스트림에서 텍스트 조각만 뽑아 그대로 흘려보냅니다.
     const decoder = new TextDecoder();
     const encoder = new TextEncoder();
     let buffer = "";

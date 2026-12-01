@@ -4,9 +4,10 @@
 
 카드 등록 없이 무료 플랜만 사용합니다.
 - **화면(프론트엔드)**: Firebase Hosting, Spark 무료 플랜
-- **API 키 보관 + OpenAI 호출(백엔드)**: Cloudflare Workers 무료 플랜 (하루 10만 요청)
+- **API 키 보관 + AI 호출(백엔드)**: Cloudflare Workers 무료 플랜 (하루 10만 요청)
+- **AI 모델**: Google Gemini API 무료 등급 (https://aistudio.google.com/apikey 에서 키 발급)
 
-> OpenAI API 사용료는 별도로 청구됩니다. OpenAI 대시보드에서 월 사용 한도를 꼭 설정하세요.
+> Gemini 무료 등급은 분당/일일 요청 수 제한이 있고, 입력 내용이 Google 서비스 개선에 쓰일 수 있습니다. 개인정보는 입력하지 않도록 안내하세요.
 
 ## 구조
 
@@ -16,7 +17,7 @@ public/            # Firebase Hosting
   config.js        # ← Worker 주소(API_URL)를 여기에 입력
   app.js
   style.css
-worker/            # Cloudflare Worker (OpenAI 프록시)
+worker/            # Cloudflare Worker (Gemini 프록시)
   wrangler.toml
   src/index.js
 ```
@@ -30,7 +31,7 @@ API 키는 코드나 저장소에 넣지 않습니다. Cloudflare 시크릿에�
    cd worker
    npx wrangler login
    npx wrangler deploy
-   npx wrangler secret put OPENAI_API_KEY
+   npx wrangler secret put GEMINI_API_KEY
    cd ..
    ```
    `wrangler deploy`가 출력하는 `https://causchoolai-api.○○○.workers.dev` 주소를 `public/config.js`에 넣습니다.
@@ -39,4 +40,4 @@ API 키는 코드나 저장소에 넣지 않습니다. Cloudflare 시크릿에�
    npx firebase-tools deploy --only hosting
    ```
 
-모델은 `worker/wrangler.toml`의 `OPENAI_MODEL`에서 바꿀 수 있습니다.
+모델은 `worker/wrangler.toml`의 `AI_MODEL`에서 바꿀 수 있습니다.
