@@ -1,4 +1,4 @@
-// 프론트엔드: API 키는 여기에 없습니다. 모든 요청은 /api/chat (Cloud Function)으로 갑니다.
+// 프론트엔드: API 키는 여기에 없습니다. 모든 요청은 Cloudflare Worker(config.js의 API_URL)로 갑니다.
 const STORAGE_KEY = "causchoolai.history";
 const chatEl = document.getElementById("chat");
 const emptyEl = document.getElementById("empty");
@@ -69,7 +69,7 @@ async function send(text) {
 
   let answer = "";
   try {
-    const res = await fetch("/api/chat", {
+    const res = await fetch(window.API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: history }),
